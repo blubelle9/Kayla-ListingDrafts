@@ -1,0 +1,1 @@
+- [Public Photon usage](photon-usage.md) — Keep address search low-volume and disclose that typed text is sent; the public service is best-effort and may throttle heavy use.

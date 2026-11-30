@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, CircleHelp, FilePlus2, Home, MapPin, Save, Trash2 } from 'lucide-react';
+import { AddressAutocomplete } from './components/AddressAutocomplete';
 import { ListingPhotoUploadArea, PhotoGallery, type ListingPhoto } from './components/ListingPhotos';
 import { deletePhotosForDraft } from './lib/photoStorage';
 
@@ -205,7 +206,7 @@ function ListingWorkspace() {
                 })}
               </div>
             )}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 28, color: '#9ba097', fontSize: 10 }}><CircleHelp size={13} /> Drafts are stored only in this browser. Nothing is published or sent anywhere.</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 28, color: '#9ba097', fontSize: 10 }}><CircleHelp size={13} /> Drafts stay in this browser. Address searches go to Photon for suggestions; nothing is published.</div>
           </main>
         </Route>
         <Route path="/draft/:id">
@@ -287,7 +288,23 @@ function Basics({ draft, update }: { draft: Draft; update: (patch: Partial<Draft
   return <>
     <div className="section-kicker">Step 01 / 04</div><h2 className="section-title">Start with the essentials.</h2><p className="section-desc">A few details give this property a place to call home.</p>
     <div className="field-grid">
-      <div className="field full"><Field label="Street address" name="address" value={draft.address} placeholder="123 Juniper Lane" onChange={(v) => { update({ address: v }); setTouched(true); }} error={addressError} /></div>
+      <div className="field full">
+        <label htmlFor="address">Street address</label>
+        <AddressAutocomplete
+          value={draft.address}
+          error={addressError}
+          onChange={(value) => { update({ address: value }); setTouched(true); }}
+          onSelect={(suggestion) => {
+            update({
+              address: suggestion.streetAddress,
+              city: suggestion.city || draft.city,
+              state: suggestion.state || draft.state,
+              zip: suggestion.zip || draft.zip,
+            });
+            setTouched(true);
+          }}
+        />
+      </div>
       <Field label="City" name="city" value={draft.city} placeholder="Boulder" onChange={(v) => update({ city: v })} />
       <Field label="State" name="state" value={draft.state} placeholder="CO" onChange={(v) => update({ state: v.toUpperCase().slice(0, 2) })} error={stateError} />
       <Field label="ZIP code" name="zip" value={draft.zip} placeholder="80302" onChange={(v) => update({ zip: v.replace(/\D/g, '').slice(0, 5) })} error={zipError} />
@@ -353,7 +370,7 @@ function Review({ draft, update }: { draft: Draft; update: (patch: Partial<Draft
       <div className="subheading">Property photos</div>
       <PhotoGallery draftId={draft.id} photos={draft.photos} coverPhotoId={draft.coverPhotoId} />
     </>}
-    <div className="ready-banner"><CheckCircle2 size={17} /><span><b>Ready means ready for you.</b> Marking this draft ready is a personal checkpoint. It does not publish or send your listing anywhere.</span></div>
+    <div className="ready-banner"><CheckCircle2 size={17} /><span><b>Ready means ready for you.</b> Marking this draft ready is a personal checkpoint. It does not publish or sync your listing.</span></div>
   </>;
 }
 

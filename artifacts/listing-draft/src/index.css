@@ -136,6 +136,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .field input::placeholder,.field textarea::placeholder { color:#b1b4ac; }
 .field input:focus,.field select:focus,.field textarea:focus { outline:none;border-color:#6f96bb;box-shadow:0 0 0 3px #6f96bb20; }
 .field-error { font-size:10px;color:#a74c42; }
+.address-autocomplete { position:relative; }
+.address-helper { color:#858d84;font-size:10px;line-height:1.5; }
+.address-helper a { color:var(--brand-blue-text);font-weight:600;text-decoration:underline;text-underline-offset:2px; }
+.address-suggestion-menu { position:absolute;z-index:30;top:calc(100% + 5px);left:0;right:0;max-height:260px;overflow-y:auto;border:1px solid #d9e3ed;border-radius:10px;background:#fffefa;box-shadow:0 14px 35px #1c33431c;padding:5px; }
+.address-suggestion { display:flex;align-items:flex-start;gap:10px;width:100%;border:0;border-radius:7px;background:transparent;color:#28483a;text-align:left;padding:10px 9px;cursor:pointer; }
+.address-suggestion:hover,.address-suggestion.active { background:var(--brand-blue-light);color:var(--brand-blue-deep); }
+.address-suggestion svg { flex:none;margin-top:2px;color:var(--brand-blue-text); }
+.address-suggestion strong { display:block;font-size:12px;font-weight:700; }
+.address-suggestion small { display:block;margin-top:3px;color:#7d887f;font-size:10px;line-height:1.4; }
+.address-suggestion-status { display:flex;align-items:center;gap:8px;color:#6f7d73;font-size:11px;line-height:1.5;padding:12px 10px; }
+.address-spinner { animation:address-spin .9s linear infinite; }
+.address-suggestion-attribution { border-top:1px solid #ece8df;margin-top:4px;padding:8px 9px 5px;color:#92988f;font-size:9px; }
+@keyframes address-spin { to { transform:rotate(360deg); } }
 .input-prefix { position:relative; }.input-prefix span {position:absolute;left:13px;top:12px;color:#818a80;font-size:13px}.input-prefix input {padding-left:27px}
 .field textarea { min-height:150px;resize:vertical;line-height:1.6; }
 .helper { color:#a0a49b;font-size:10px; }
